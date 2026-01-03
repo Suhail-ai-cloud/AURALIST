@@ -1,0 +1,150 @@
+/* ============================
+   FORM & PROPORTION SECTION
+============================ */
+
+.form-section {
+  width: 100%;
+  background: #FCFEFE;
+  padding: clamp(100px, 14vw, 180px) 0;
+}
+
+/* ============================
+   CONTAINER
+============================ */
+
+.form-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+
+  display: grid;
+ grid-template-columns: 1.4fr 0.6fr;
+
+  align-items: center;
+  gap: 80px;
+}
+
+/* ============================
+   IMAGE
+============================ */
+
+.form-image-wrap {
+  width: 100%;
+}
+
+.form-image {
+  width: 175%;
+  height: auto;
+  display: block;
+  margin-left: -35%;
+}
+.form-image {
+  max-width: none;          /* prevents ultra-wide clipping */
+  will-change: transform;
+}
+  
+
+/* ============================
+   CONTENT
+============================ */
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 24px;
+}
+
+/* TITLE */
+.form-title {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+  letter-spacing: -0.02em;
+
+  color: #000000;
+}
+
+/* DESCRIPTION */
+.form-description {
+  margin-top: 20px;
+  max-width: 360px;
+
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+
+  color: #5f6368;
+}
+
+/* BUTTON */
+.form-button {
+  margin-top: 32px;
+
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  background: #e5e5e5;
+  color: #000000;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.form-button:hover {
+  background: #d6d6d6;
+}
+
+/* ============================
+   MOBILE
+============================ */
+
+@media (max-width: 900px) {
+  .form-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .form-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .form-description {
+    max-width: none;
+  }
+}
+/* ============================
+   EYEBROW TITLE (TOP-LEFT)
+============================ */
+
+.form-section {
+  position: relative; /* 🔑 anchor for absolute positioning */
+}
+
+.form-eyebrow {
+  position: absolute;
+  top: clamp(48px, 6vw, 96px);     /* not too top */
+  left: clamp(32px, 6vw, 80px);    /* not too close to edge */
+
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 50px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #5f6368;
+}
+.form-image-wrap,
+.form-content,
+.form-eyebrow {
+  will-change: transform, opacity;
+}
+.form-section {
+  overflow: hidden; /* keeps parallax clean */
+}

@@ -1,0 +1,268 @@
+/* =========================
+   BASE
+========================= */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   SECTION
+========================= */
+.take-closer-look {
+  position: relative;
+  width: 100vw;
+  min-height: 115vh;
+  overflow: hidden;
+  background: #000;
+}
+
+/* =========================
+   BACKGROUND LAYERS (APPLE CORE)
+========================= */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+/* subtle Apple vignette */
+.bg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0,0,0,0) 55%,
+    rgba(0,0,0,0.35) 100%
+  );
+}
+
+/* =========================
+   UI LAYERS
+========================= */
+.take-closer-title,
+.feature-panel,
+.color-selector,
+.image-loader {
+  position: relative;
+  z-index: 3;
+}
+
+/* =========================
+   TITLE
+========================= */
+.take-closer-title {
+  position: absolute;
+  top: 72px;
+  left: 72px;
+  padding: 24px 32px;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0)
+  );
+}
+
+.take-closer-title h2 {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.take-closer-title span {
+  color: rgba(255,255,255,0.55);
+}
+
+/* =========================
+   FEATURES
+========================= */
+.feature-panel {
+  position: absolute;
+  left: 72px;
+  top: 52%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.feature-item {
+  display: flex;
+  gap: 14px;
+  max-width: 300px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.feature-item.active {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+.icon-wrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: transform 0.35s ease;
+}
+
+.feature-item.active .icon-wrap {
+  transform: rotate(45deg);
+}
+
+.feature-text h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.feature-text p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.75);
+}
+
+/* =========================
+   COLOR SELECTOR
+========================= */
+.color-selector {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+}
+
+.color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.6);
+  background: #777;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.color-dot:hover {
+  opacity: 1;
+}
+
+/* =========================
+   LOADER
+========================= */
+.image-loader {
+  position: absolute;
+  right: 350px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+/* =========================
+   TABLET + MOBILE SETTLE
+   (DESKTOP UNTOUCHED)
+========================= */
+
+/* ---------- TABLET ---------- */
+@media (max-width: 1024px) {
+  .take-closer-look {
+    min-height: 105vh; /* slightly shorter than desktop */
+  }
+
+  .bg-layer {
+    background-position: center center;
+    background-size: cover; /* tablets can still handle cover */
+  }
+
+  .feature-panel {
+    max-width: 420px;
+  }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+  .take-closer-look {
+    min-height: 100vh;
+  }
+
+  /* 🔑 Correct mobile image behavior */
+  .bg-layer {
+    background-size: contain;     /* no crop */
+    background-position: center top;
+  }
+
+  /* Calm Apple-style fill (no harsh vignette) */
+  .bg-layer::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.2),
+      rgba(0,0,0,0.6)
+    );
+  }
+
+  /* Title */
+  .take-closer-title {
+    position: relative;
+    left: auto;
+    top: auto;
+    padding: 0;
+    margin: 32px auto 12px;
+    text-align: center;
+    background: none;
+  }
+
+  /* Feature panel */
+  .feature-panel {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none !important;
+    margin: 24px auto;
+    align-items: center;
+    max-width: 90%;
+  }
+
+  .feature-item {
+    max-width: 100%;
+  }
+
+  /* Color selector */
+  .color-selector {
+    bottom: 28px;
+  }
+}

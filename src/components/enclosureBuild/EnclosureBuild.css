@@ -1,0 +1,128 @@
+/* ============================
+   FULL PAGE BLACK SECTION
+============================ */
+
+.enclosure-section {
+  width: 100%;
+  background: #010101;
+  padding: clamp(120px, 18vw, 220px) 0;
+}
+
+/* ============================
+   CONTENT WRAPPER (FULL WIDTH)
+============================ */
+
+.enclosure-content {
+  width: 100%;
+  padding: 0 clamp(32px, 8vw, 120px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============================
+   HEADING (LEFT ALIGNED)
+============================ */
+
+.enclosure-title {
+  width: 100%;
+  text-align: left;
+
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 3.8vw, 3.4rem);
+  letter-spacing: -0.015em;
+  line-height:4;
+
+  color: #ffffff;
+}
+
+
+/* ============================
+   DESCRIPTION (CENTERED)
+============================ */
+
+.enclosure-description {
+  margin-top: 28px;
+  max-width: 460px;
+
+  text-align: center;
+
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ============================
+   IMAGE (ACTUAL SIZE, BIG)
+============================ */
+
+.enclosure-image-wrap {
+  width: 100%;
+  margin-top: 48px;
+
+  display: flex;
+  justify-content: center;
+}
+
+.enclosure-image {
+  width: 100%;
+  max-width: 1100px;   /* 🔑 controls visual size WITHOUT zoom */
+  height: auto;
+  display: block;
+}
+
+/* ============================
+   BUTTON (CENTERED)
+============================ */
+
+.enclosure-button {
+  margin-top: 32px;
+
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+
+  background: #1c1c1c;
+  color: #e5e5e5;
+
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.enclosure-button:hover {
+  background: #2a2a2a;
+}
+
+/* ============================
+   MOBILE
+============================ */
+
+@media (max-width: 600px) {
+  .enclosure-content {
+    padding: 0 20px;
+  }
+
+  .enclosure-image {
+    max-width: 100%;
+  }
+}
+.enclosure-title,
+.enclosure-description,
+.enclosure-image,
+.enclosure-button {
+  will-change: transform, opacity;
+}
+
+.enclosure-section {
+  overflow: hidden; /* keeps parallax clean */
+}

@@ -1,0 +1,78 @@
+/* =========================
+   NAVBAR WRAP
+========================= */
+.auralis-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* =========================
+   GLASS PILL
+========================= */
+.auralis-nav-inner {
+  pointer-events: all;
+
+  margin-top: 20px;
+  padding: 12px 28px;
+  gap: 32px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 999px;
+
+  background: rgba(16, 16, 16, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* =========================
+   BRAND
+========================= */
+.auralis-brand {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* =========================
+   LINKS
+========================= */
+.auralis-links {
+  display: flex;
+  gap: 26px;
+}
+
+.auralis-links a {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.auralis-links a:hover {
+  color: #ffffff;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .auralis-links {
+    display: none;
+  }
+}

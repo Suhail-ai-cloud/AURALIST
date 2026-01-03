@@ -1,0 +1,113 @@
+/* ============================
+   SECTION BASE
+============================ */
+
+.grip-section {
+  width: 100%;
+  background: #000;
+  padding: 200px 0;
+}
+
+/* ============================
+   INNER GRID
+============================ */
+
+.grip-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 6vw;
+
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 60px 80px;
+  align-items: center;
+}
+
+/* ============================
+   TITLE (LEFT)
+============================ */
+
+.grip-title-wrap {
+  grid-column: 1 / 2;
+  align-self: start;
+}
+
+.grip-title {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(2.8rem, 4vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+
+  color: #ffffff;
+}
+
+/* ============================
+   IMAGE (CENTER)
+============================ */
+
+.grip-image-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.grip-image {
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+
+  object-fit: contain; /* NO crop */
+}
+
+/* ============================
+   DESCRIPTION (RIGHT)
+============================ */
+
+.grip-description-wrap {
+  grid-column: 3 / 4;
+  justify-self: end;
+  max-width: 320px;
+}
+
+.grip-description {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+
+@media (max-width: 1024px) {
+  .grip-inner {
+    grid-template-columns: 1fr;
+    gap: 80px;
+    text-align: center;
+  }
+
+  .grip-title-wrap,
+  .grip-description-wrap {
+    grid-column: auto;
+    justify-self: center;
+    max-width: 520px;
+  }
+
+  .grip-description {
+    font-size: 16px;
+  }
+}
+.grip-title,
+.grip-image,
+.grip-description {
+  will-change: transform, opacity;
+}
+
+.grip-section {
+  overflow: hidden; /* keeps parallax clean */
+}
